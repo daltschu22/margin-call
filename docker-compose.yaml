@@ -15,7 +15,7 @@ services:
       - "127.0.0.1:8793:8080"
     networks: [site]
     healthcheck:
-      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/"]
+      test: [CMD, /site, -healthcheck]
       interval: 20s
       timeout: 5s
       retries: 3
