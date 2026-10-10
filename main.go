@@ -46,6 +46,12 @@ func main() {
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
+		// Cloudflare supplies the visitor's scheme. Use a fixed host to avoid
+		// turning an untrusted Host header into an open redirect.
+		if r.Header.Get("X-Forwarded-Proto") == "http" {
+			http.Redirect(w, r, "https://margin-call.daltschu.com"+r.URL.RequestURI(), http.StatusPermanentRedirect)
+			return
+		}
 		name := strings.TrimPrefix(r.URL.Path, "/")
 		if name == "" {
 			name = "index.html"
