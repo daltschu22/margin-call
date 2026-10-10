@@ -6,7 +6,7 @@ Scope: the Margin Call static website, its runtime image, and the Coolify / Clou
 
 | Finding | Resolution |
 | --- | --- |
-| No browser security headers | Strict CSP without inline scripts/styles or third-party resources; nosniff, frame denial, referrer and permissions policies, and HSTS. |
+| No browser security headers | Strict CSP without inline scripts/styles or third-party resources; nosniff, frame denial, referrer and permissions policies, and HSTS. Public HTTP redirects to a fixed HTTPS origin. `no-transform` prevents Cloudflare analytics injection without weakening CSP. |
 | Mutable, vulnerable Caddy/Alpine runtime image | Replaced with a Go 1.27.2 standard-library server in a scratch image. Builder is pinned by SHA-256 digest. Initial Grype scan reported 49 package/advisory matches, including critical matches; this was a dependency inventory, not a finding that all were exploitable. Final runtime scan: **zero matches**, with no vulnerability suppressions. |
 | Shared network with private services | Dedicated Docker network with no other application members, loopback-only host port 8793; Cloudflare Tunnel supplies public HTTPS. |
 | Unneeded process privileges | UID/GID 65534, all capabilities dropped, no-new-privileges, read-only root filesystem, no volumes, bounded memory/CPU/processes. |

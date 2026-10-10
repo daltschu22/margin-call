@@ -40,7 +40,7 @@ func main() {
 		h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()")
 		h.Set("Strict-Transport-Security", "max-age=31536000")
-		h.Set("Cache-Control", "no-cache")
+		h.Set("Cache-Control", "public, no-cache, no-transform")
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
 			h.Set("Allow", "GET, HEAD")
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
