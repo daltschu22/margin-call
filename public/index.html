@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141713">
+  <meta name="description" content="An interactive atlas of every crisis in John Tuld’s Margin Call speech. Explore 16 historical episodes, compare their causes, and follow the sources.">
+  <title>Margin Call — An Atlas of Financial Crises</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#explore">Skip to the interactive timeline</a>
+  <header class="masthead wrap">
+    <a class="brand" href="#top" aria-label="Margin Call atlas home"><span class="brand-mark" aria-hidden="true">m<span>c</span></span><span>MARGIN CALL<span class="brand-sub">THE CRISIS ATLAS</span></span></a>
+    <nav aria-label="Main navigation"><a href="#explore">Timeline</a><a href="#compare">Compare</a><a href="#context">The film <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span class="signal"></span> HISTORICAL REFERENCES IN THE FILM</p>
+        <h1 id="hero-title">Financial crises<br><em>in Margin Call.</em></h1>
+        <p class="hero-deck">The 15 years John Tuld names, plus the crisis depicted in the film. Causes, consequences, and sources for each event.</p>
+        <a class="button acid" href="#explore">Explore the timeline <span aria-hidden="true">↘</span></a>
+        <div class="hero-stats"><div><strong>16</strong><span>CRISIS ACCOUNTS</span></div><div><strong>371</strong><span>YEARS, 1637–2008</span></div><p>15 years named in the film.<br>2007–2009 crisis included for context.</p></div>
+      </div>
+      <figure class="hero-art"><img src="assets/wall-street.jpg" width="1024" height="838" alt="A dense crowd gathered in the streets outside the New York Stock Exchange."><div class="art-caption"><span>NEW YORK STOCK EXCHANGE</span><span>WALL STREET</span></div><figcaption><a href="https://www.loc.gov/pictures/item/99471695/" target="_blank" rel="noopener noreferrer">Photograph: Pacific &amp; Atlantic Photos / Library of Congress ↗</a></figcaption></figure>
+    </section>
+    <section class="explorer wrap section" id="explore" aria-labelledby="explore-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / TIMELINE</p><h2 id="explore-title">Crisis timeline.</h2></div><p>Select a year to read its causes and consequences.</p></div>
+      <div class="timeline-shell"><div id="timeline" class="timeline" role="group" aria-label="Choose a financial crisis"></div><div class="scrubber"><label for="year-range">SELECT A YEAR</label><input id="year-range" type="range" min="0" max="15" value="15" aria-valuetext="2008: Global financial crisis"><span>1637 → 2008</span></div><p class="timeline-note">Chronological index · spacing does not represent elapsed time. <span class="outline-dot"></span> 2008 is the film’s implied crisis.</p></div>
+      <article id="crisis-detail" class="crisis-detail" aria-labelledby="detail-title"></article>
+      <div class="detail-navigation"><button id="previous" class="text-button" type="button">← Previous crisis</button><p id="position" aria-live="polite"></p><button id="next" class="text-button" type="button">Next crisis →</button></div>
+    </section>
+    <section class="archive section" id="archive" aria-labelledby="archive-title"><div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">02 / INDEX</p><h2 id="archive-title">All 16 crises.</h2></div><p>Search by year, location, or event.</p></div>
+      <div class="archive-tools"><div class="filters" role="group" aria-label="Filter by crisis theme"><button type="button" data-filter="All" aria-pressed="true">All crises</button><button type="button" data-filter="Speculation" aria-pressed="false">Speculation</button><button type="button" data-filter="Banking" aria-pressed="false">Banking</button><button type="button" data-filter="Currency" aria-pressed="false">Currency</button><button type="button" data-filter="Macro" aria-pressed="false">Macro shocks</button></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search a year, place, or crisis" aria-label="Search crises"></label></div>
+      <p class="results-count" id="results-count" role="status"></p><div id="crisis-list" class="crisis-list"></div><div id="no-results" hidden><h3>No matching crises.</h3><p>Try a different keyword or show all themes.</p><button class="button" id="reset-search" type="button">Reset search</button></div>
+      <p class="small-note">Themes are editorial guides, not mutually exclusive explanations. Select any entry for its full account and sources.</p>
+    </div></section>
+    <section class="comparison wrap section" id="compare" aria-labelledby="compare-title">
+      <div class="section-heading"><div><p class="eyebrow">03 / COMPARISON</p><h2 id="compare-title">Compare two crises.</h2></div><p>Causes, transmission, outcomes, and sources.</p></div>
+      <div class="compare-selects"><label>FIRST CRISIS<select id="compare-a"></select></label><span class="versus" aria-hidden="true">vs.</span><label>SECOND CRISIS<select id="compare-b"></select></label></div>
+      <p id="compare-summary" class="compare-summary" aria-live="polite"></p><div id="comparison-table"></div>
+    </section>
+    <section class="context section" id="context" aria-labelledby="context-title"><div class="wrap context-grid"><div><p class="eyebrow">04 / FILM CONTEXT</p><h2 id="context-title">The film’s<br>references.</h2><p class="context-sub">Dates, event names, and differences between the screenplay and released film.</p></div><div class="context-copy"><p>Near the end of J. C. Chandor’s <i>Margin Call</i> (2011), bank chief John Tuld recites a catalogue of crashes to Sam Rogers. His argument is that financial panic is unavoidable, and survival is the only practical response.</p><p>This atlas covers all 15 years in that speech, expanding abbreviated dates, plus the global crisis implied by its final unnamed reference. The fictional firm is not identified as a particular real bank.</p><details><summary>How the dates are interpreted</summary><p>Tuld gives years, not formal crisis names. The event labels here are historical interpretations, especially for 1797, 1884, and 1992. We use the released-film transcription’s 1974; the July 2010 screenplay says 1973. Both point to the 1973–1974 market collapse. The final entry uses 2008 as shorthand for the 2007–2009 crisis.</p><p>The entries distinguish market crashes, bank runs, currency crises, and recessions. Each account identifies causes, transmission, outcomes, and limitations in the evidence.</p></details><details><summary>Sources &amp; image credits</summary><p>Historical sources are linked under every crisis and in the comparison. Accounts draw on central banks, archives, museums, and historical scholarship. Theme labels and the connection to the film are editorial interpretation.</p><ul><li><a href="https://en.wikiquote.org/wiki/Margin_Call_(film)" target="_blank" rel="noopener noreferrer">Released-film dialogue · Wikiquote ↗</a></li><li><a href="https://assets.scriptslug.com/live/pdf/scripts/margin-call-2011.pdf#page=94" target="_blank" rel="noopener noreferrer">J. C. Chandor’s July 2010 screenplay · p. 93 ↗</a></li><li><a href="https://www.loc.gov/pictures/item/99471695/" target="_blank" rel="noopener noreferrer">Wall Street photograph · Library of Congress ↗</a> (no known publication restrictions)</li></ul><p>Independent educational companion. Not affiliated with the film or its producers.</p></details></div></div></section>
+  </main>
+  <footer class="wrap"><a class="footer-brand" href="#top">MARGIN CALL <span>/ THE CRISIS ATLAS</span></a><a href="#top">Back to top ↑</a></footer>
+  <div class="sr-only" id="selection-status" role="status"></div>
+  <noscript><p class="noscript">Enable JavaScript to explore the timeline, crisis accounts, search, and comparisons. The film context and linked screenplay remain available above.</p></noscript>
+</body>
+</html>

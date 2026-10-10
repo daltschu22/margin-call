@@ -1,0 +1,4 @@
+.env*
+*.tar
+*.tfplan
+node_modules/
